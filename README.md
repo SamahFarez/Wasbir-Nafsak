@@ -1,10 +1,10 @@
-# فاصبر نفسك — Fasbir Nafsak
+# واصبر نفسك — Wasbir Nafsak
 
 Online Quran halaqat with certified teachers (Android app + website).
 
 ## Files
 - `www/index.html` — the whole app
-- `package.json`, `capacitor.config.json` — Capacitor 7 (appId `com.fasbirnafsak.app`, never change it)
+- `package.json`, `capacitor.config.json` — Capacitor 7 (appId `com.wasbirnafsak.app`, never change it). Firebase: `google-services.json` (Android) is copied into the build automatically; security rules are in `firestore.rules`
 - `assets/` — launcher icon and splash (generated into Android at build time)
 - `scripts/android-setup.js` — versionCode = run number, signing key, microphone/camera permissions
 - `keystore/debug.keystore` — the app's signing key. Never delete or replace it.

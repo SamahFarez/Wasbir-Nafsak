@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "544177791330",
+    "project_id": "wasbirnafsak",
+    "storage_bucket": "wasbirnafsak.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:544177791330:android:2f969556ea05aef247cc3b",
+        "android_client_info": {
+          "package_name": "com.wasbirnafsak.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "544177791330-o2toinepf8n357q5uqqahd0105ehoqsn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB8QLOnwsRtBO7wWf3eyGo4kgl-rk9ik9U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "544177791330-o2toinepf8n357q5uqqahd0105ehoqsn.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

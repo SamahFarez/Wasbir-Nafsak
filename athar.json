@@ -1,12 +1,12 @@
 {
-  "id": "fasbir-nafsak",
-  "name": "Fasbir Nafsak",
-  "nameAr": "فاصبر نفسك",
+  "id": "wasbir-nafsak",
+  "name": "Wasbir Nafsak",
+  "nameAr": "واصبر نفسك",
   "cat": "quran",
   "icon": "athar-icon.png",
   "c1": "#13724f",
   "c2": "#1fc186",
-  "version": "1.0",
+  "version": "1.1",
   "tagline": {
     "en": "Online Quran halaqat with certified teachers",
     "fr": "Des halaqat de Coran en ligne avec des enseignants certifiés",
@@ -18,8 +18,23 @@
     "ar": "انضم إلى حلقات قرآنية عامة أو خاصة مع معلّمين مُجازين، بروايتك ولغتك وتوقيتك. اقرأ في دورك، وتابع تسميعك وحفظك، مع أقسام منفصلة للإخوة والأخوات."
   },
   "changes": {
-    "en": ["First version: halaqat, live room, calendar with moon phases, hifz map, teacher verification"],
-    "fr": ["Première version : halaqat, salle en direct, calendrier avec phases de la lune, carte de mémorisation, vérification des enseignants"],
-    "ar": ["الإصدار الأول: الحلقات، الغرفة المباشرة، تقويم بأطوار القمر، خريطة الحفظ، توثيق المعلّمين"]
+    "en": [
+      "Real accounts with Google or e-mail, synced online",
+      "New name واصبر نفسك (Al-Kahf 18:28)",
+      "Children’s profiles, age ranges, questions and resources in each halaqa",
+      "Profile picture, level and free time when you sign up"
+    ],
+    "fr": [
+      "Vrais comptes Google ou e-mail, synchronisés en ligne",
+      "Nouveau nom واصبر نفسك (al-Kahf 18:28)",
+      "Profils enfants, tranches d’âge, questions et ressources dans chaque halaqa",
+      "Image de profil, niveau et temps libre à l’inscription"
+    ],
+    "ar": [
+      "حسابات حقيقية عبر Google أو البريد مع مزامنة عبر الإنترنت",
+      "الاسم الجديد: واصبر نفسك (الكهف ٢٨)",
+      "ملفات الأطفال، الفئات العمرية، الأسئلة والمصادر في كل حلقة",
+      "صورة الملف والمستوى وأوقات الفراغ عند التسجيل"
+    ]
   }
 }

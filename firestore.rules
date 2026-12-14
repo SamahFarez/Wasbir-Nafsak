@@ -1,0 +1,73 @@
+rules_version = '2';
+// واصبر نفسك — Firestore security rules
+// Firebase console → Firestore Database → Rules → paste everything → Publish
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function uidIs(u) { return signedIn() && request.auth.uid == u; }
+    function meDoc() { return get(/databases/$(db)/documents/users/$(request.auth.uid)).data; }
+    function isAdmin() { return signedIn() && exists(/databases/$(db)/documents/users/$(request.auth.uid)) && meDoc().role == 'admin'; }
+    function isReviewer() { return signedIn() && meDoc().get('reviewer', false) == true; }
+    function isVerified() { return signedIn() && meDoc().get('teacher', null) != null && meDoc().teacher.get('status', '') == 'verified'; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    function onlyChanges(keys) { return changed().hasOnly(keys); }
+    function tStatus(d) { return d.get('teacher', null) == null ? '' : d.teacher.get('status', ''); }
+    function selfVerifies() { return tStatus(request.resource.data) == 'verified' && (resource == null || tStatus(resource.data) != 'verified'); }
+    function parentOf(uid) { return signedIn() && get(/databases/$(db)/documents/users/$(uid)).data.get('parent', '') == request.auth.uid; }
+
+    // Profiles. A child profile is a user doc with child: true and parent = the parent's uid.
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create: if (uidIs(uid) && request.resource.data.get('role', 'student') in ['student', 'teacher']
+                         && !request.resource.data.get('reviewer', false) && !selfVerifies())
+                    || (signedIn() && request.resource.data.get('parent', '') == request.auth.uid
+                         && request.resource.data.get('child', false) == true && request.resource.data.get('role', 'student') == 'student');
+      allow update: if isAdmin()
+                    || (uidIs(uid) && !changed().hasAny(['role', 'reviewer']) && !selfVerifies())
+                    || (signedIn() && resource.data.get('parent', '') == request.auth.uid && !changed().hasAny(['role', 'reviewer', 'parent', 'teacher']))
+                    || (isReviewer() && !uidIs(uid) && onlyChanges(['teacher', 'role']) && request.resource.data.role in ['student', 'teacher']);
+      allow delete: if isAdmin() || (signedIn() && resource.data.get('parent', '') == request.auth.uid);
+    }
+
+    // Halaqat. Students may only change membership / attendance fields; settings belong to the teacher.
+    match /halaqat/{hid} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.teacher == request.auth.uid && (isVerified() || isAdmin());
+      allow update: if signedIn() && (
+        resource.data.teacher == request.auth.uid || isAdmin()
+        || !changed().hasAny(['teacher', 'title', 'titleAr', 'desc', 'descAr', 'type', 'riwayah', 'audience', 'lang', 'dial',
+                              'days', 'time', 'once', 'dur', 'cap', 'reserved', 'vis', 'policy', 'code', 'camera', 'ageMin',
+                              'ageMax', 'adapt', 'link', 'hw', 'res', 'forgive', 'created'])
+      );
+      allow delete: if signedIn() && (resource.data.teacher == request.auth.uid || isAdmin());
+    }
+
+    // Reviews of teachers
+    match /reviews/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.sid == request.auth.uid;
+      allow update: if signedIn() && (resource.data.sid == request.auth.uid
+                                      || (resource.data.tid == request.auth.uid && onlyChanges(['reply'])));
+      allow delete: if signedIn() && (resource.data.sid == request.auth.uid || isAdmin());
+    }
+
+    // Recitation logs (tasmeeʿ): written by the teacher, read by the teacher and the student
+    match /logs/{id} {
+      allow read: if signedIn() && (resource.data.sid == request.auth.uid || resource.data.tid == request.auth.uid || isAdmin());
+      allow create: if signedIn() && request.resource.data.tid == request.auth.uid;
+      allow update, delete: if signedIn() && resource.data.tid == request.auth.uid;
+    }
+
+    // Voice messages, recitations and photos (stored as text, max 1 MB each, never changed)
+    match /media/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.by == request.auth.uid;
+    }
+
+    // Notifications: each user (or their parent for a child) reads only their own
+    match /notifs/{uid}/items/{id} {
+      allow read, update, delete: if uidIs(uid) || parentOf(uid);
+      allow create: if signedIn();
+    }
+  }
+}

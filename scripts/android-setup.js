@@ -1,4 +1,4 @@
-// Runs after "npx cap sync android": version, signing key, permissions.
+// Runs after "npx cap sync android": version, signing key, permissions, Firebase.
 const fs = require('fs');
 const run = process.env.GITHUB_RUN_NUMBER || '1';
 const athar = JSON.parse(fs.readFileSync('athar.json', 'utf8'));
@@ -40,4 +40,15 @@ for (const p of perms) if (!m.includes(`"${p}"`)) add += `    <uses-permission a
 if (!m.includes('android.hardware.camera')) add += '    <uses-feature android:name="android.hardware.camera" android:required="false" />\n';
 if (add) m = m.replace('<application', add + '\n    <application');
 fs.writeFileSync(mPath, m);
+// 4) Firebase: google-services.json + native Google sign-in
+const appId = JSON.parse(fs.readFileSync('capacitor.config.json', 'utf8')).appId;
+if (fs.existsSync('google-services.json')) {
+  const gs = JSON.parse(fs.readFileSync('google-services.json', 'utf8'));
+  if (!gs.client.some(c => c.client_info.android_client_info.package_name === appId)) { console.error('google-services.json is not for ' + appId); process.exit(1); }
+  fs.copyFileSync('google-services.json', 'android/app/google-services.json');
+}
+const vPath = 'android/variables.gradle';
+let v = fs.readFileSync(vPath, 'utf8');
+if (!v.includes('rgcfaIncludeGoogle')) v = v.replace(/ext\s*\{/, 'ext {\n    rgcfaIncludeGoogle = true');
+fs.writeFileSync(vPath, v);
 console.log('Android setup done: versionCode', run, '· versionName', athar.version + '.' + run);

@@ -1,8 +1,16 @@
 {
-  "appId": "com.fasbirnafsak.app",
-  "appName": "فاصبر نفسك",
+  "appId": "com.wasbirnafsak.app",
+  "appName": "واصبر نفسك",
   "webDir": "www",
   "android": {
     "backgroundColor": "#ffffff"
+  },
+  "plugins": {
+    "FirebaseAuthentication": {
+      "skipNativeAuth": true,
+      "providers": [
+        "google.com"
+      ]
+    }
   }
 }
