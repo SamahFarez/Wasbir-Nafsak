@@ -1,0 +1,25 @@
+{
+  "id": "fasbir-nafsak",
+  "name": "Fasbir Nafsak",
+  "nameAr": "فاصبر نفسك",
+  "cat": "quran",
+  "icon": "athar-icon.png",
+  "c1": "#13724f",
+  "c2": "#1fc186",
+  "version": "1.0",
+  "tagline": {
+    "en": "Online Quran halaqat with certified teachers",
+    "fr": "Des halaqat de Coran en ligne avec des enseignants certifiés",
+    "ar": "حلقات قرآنية عن بُعد مع معلّمين مُجازين"
+  },
+  "desc": {
+    "en": "Join public or private Quran halaqat with teachers who hold an ijaza, in your riwayah, language and time zone. Recite in turn, get your tasmeeʿ noted, follow your memorization, with separate spaces for brothers and sisters.",
+    "fr": "Rejoignez des halaqat de Coran publiques ou privées avec des enseignants ayant une ijaza, dans votre riwaya, votre langue et votre fuseau horaire. Récitez à votre tour, recevez les notes de tasmeeʿ et suivez votre mémorisation, avec des espaces séparés pour frères et sœurs.",
+    "ar": "انضم إلى حلقات قرآنية عامة أو خاصة مع معلّمين مُجازين، بروايتك ولغتك وتوقيتك. اقرأ في دورك، وتابع تسميعك وحفظك، مع أقسام منفصلة للإخوة والأخوات."
+  },
+  "changes": {
+    "en": ["First version: halaqat, live room, calendar with moon phases, hifz map, teacher verification"],
+    "fr": ["Première version : halaqat, salle en direct, calendrier avec phases de la lune, carte de mémorisation, vérification des enseignants"],
+    "ar": ["الإصدار الأول: الحلقات، الغرفة المباشرة، تقويم بأطوار القمر، خريطة الحفظ، توثيق المعلّمين"]
+  }
+}

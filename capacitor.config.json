@@ -1,0 +1,8 @@
+{
+  "appId": "com.fasbirnafsak.app",
+  "appName": "فاصبر نفسك",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#ffffff"
+  }
+}
