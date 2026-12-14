@@ -1,0 +1,61 @@
+name: Website
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy2.outputs.page_url || steps.deploy1.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Prepare the site (www becomes the site root)
+        run: |
+          rm -rf _site && mkdir _site
+          cp -r www/. _site/
+          [ -f athar-icon.png ] && cp athar-icon.png _site/athar-icon.png || true
+          touch _site/.nojekyll
+      - name: Add home-screen tags, manifest and the "Add to home screen" helper
+        env:
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          node -e '
+          const fs=require("fs");
+          const a=fs.existsSync("athar.json")?JSON.parse(fs.readFileSync("athar.json","utf8")):{};
+          const name=a.name||"App", color=a.c1||"#ffffff", owner=process.env.OWNER;
+          const f="_site/index.html"; let h=fs.readFileSync(f,"utf8"); let add="";
+          if(!/apple-touch-icon/.test(h)) add+="<link rel=\"apple-touch-icon\" href=\"athar-icon.png\">";
+          if(!/apple-mobile-web-app-capable/.test(h)) add+="<meta name=\"apple-mobile-web-app-capable\" content=\"yes\"><meta name=\"mobile-web-app-capable\" content=\"yes\">";
+          if(!/apple-mobile-web-app-title/.test(h)) add+="<meta name=\"apple-mobile-web-app-title\" content=\""+name+"\">";
+          if(!/rel=\"manifest\"/.test(h)){
+            fs.writeFileSync("_site/manifest.webmanifest",JSON.stringify({name:a.nameAr?name+" — "+a.nameAr:name,short_name:name,start_url:".",scope:".",display:"standalone",background_color:"#ffffff",theme_color:color,icons:[{src:"athar-icon.png",sizes:"192x192 512x512",type:"image/png",purpose:"any"}]}));
+            add+="<link rel=\"manifest\" href=\"manifest.webmanifest\">";
+          }
+          if(!/a2hs\.js/.test(h)) add+="<script src=\"https://"+owner.toLowerCase()+".github.io/Athar-Store/a2hs.js\" data-auto defer></script>";
+          if(add){h=h.replace("</head>",add+"</head>");fs.writeFileSync(f,h)}
+          console.log("added:",add.length,"chars");
+          '
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy1
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.deploy1.outcome == 'failure'
+        run: sleep 45
+      - id: deploy2
+        if: steps.deploy1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
