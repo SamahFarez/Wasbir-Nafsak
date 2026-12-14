@@ -19,31 +19,25 @@
   },
   "changes": {
     "en": [
-      "Real accounts with Google or e-mail, synced online",
-      "Two-way link with Muddakir; the phone back button no longer closes the app",
-      "Everyone starts as a student; a full guided tour across pages",
-      "New weekly free-time planner",
-      "New name واصبر نفسك (Al-Kahf 18:28)",
-      "Children’s profiles, age ranges, questions and resources in each halaqa",
-      "Profile picture, level and free time when you sign up"
+      "Live audio and video in the halaqa",
+      "Teacher’s shared files open for students",
+      "Closing screen with the kaffarat al-majlis dua when the teacher ends",
+      "Quick praise notes for the teacher (ma shaa Allah, barak Allahu fik…)",
+      "Weekly free-time planner, admin is also a teacher"
     ],
     "fr": [
-      "Vrais comptes Google ou e-mail, synchronisés en ligne",
-      "Lien dans les deux sens avec Muddakir ; le bouton retour ne ferme plus l’application",
-      "Tout le monde commence comme élève ; visite guidée sur toutes les pages",
-      "Nouveau planning hebdomadaire du temps libre",
-      "Nouveau nom واصبر نفسك (al-Kahf 18:28)",
-      "Profils enfants, tranches d’âge, questions et ressources dans chaque halaqa",
-      "Image de profil, niveau et temps libre à l’inscription"
+      "Audio et vidéo en direct dans la halaqa",
+      "Les fichiers partagés par l’enseignant s’ouvrent pour les élèves",
+      "Écran de clôture avec le du‘a kaffarat al-majlis quand l’enseignant termine",
+      "Notes d’encouragement rapides pour l’enseignant (ma shaa Allah, barak Allahu fik…)",
+      "Planning hebdomadaire du temps libre, l’admin est aussi enseignant"
     ],
     "ar": [
-      "حسابات حقيقية عبر Google أو البريد مع مزامنة عبر الإنترنت",
-      "ربط في الاتجاهين مع مُدَّكِر، وزر الرجوع لم يعد يغلق التطبيق",
-      "الجميع يبدأ طالبًا، وجولة إرشادية عبر كل الصفحات",
-      "مخطط أسبوعي جديد لأوقات الفراغ",
-      "الاسم الجديد: واصبر نفسك (الكهف ٢٨)",
-      "ملفات الأطفال، الفئات العمرية، الأسئلة والمصادر في كل حلقة",
-      "صورة الملف والمستوى وأوقات الفراغ عند التسجيل"
+      "صوت وصورة مباشران في الحلقة",
+      "الملفات التي يشاركها المعلّم تُفتح للطلاب",
+      "شاشة ختام مع دعاء كفارة المجلس عند إنهاء المعلّم للحلقة",
+      "عبارات تشجيع سريعة للمعلّم (ما شاء الله، بارك الله فيك…)",
+      "مخطط أسبوعي لأوقات الفراغ، والمشرف معلّم أيضًا"
     ]
   }
 }

@@ -64,6 +64,11 @@ service cloud.firestore {
       allow create: if signedIn() && request.resource.data.by == request.auth.uid;
     }
 
+    // Live sessions: who is in the room + WebRTC connection messages
+    match /rooms/{hid}/{rest=**} {
+      allow read, write: if signedIn();
+    }
+
     // Notifications: each user (or their parent for a child) reads only their own
     match /notifs/{uid}/items/{id} {
       allow read, update, delete: if uidIs(uid) || parentOf(uid);
