@@ -6,7 +6,7 @@
   "icon": "athar-icon.png",
   "c1": "#13724f",
   "c2": "#1fc186",
-  "version": "1.3",
+  "version": "1.5",
   "tagline": {
     "en": "Online Quran halaqat with certified teachers",
     "fr": "Des halaqat de Coran en ligne avec des enseignants certifiés",
@@ -19,22 +19,19 @@
   },
   "changes": {
     "en": [
-      "Full screen call view: pin anyone big, others at the bottom or side, grid view",
-      "Teacher can show one person big for everyone",
-      "Reactions (ما شاء الله، آمين…), flip camera, recitation mode without noise filter",
-      "Talking glow from the real voice, connection bars, screen stays on, clearer sound"
+      "Less delay in live sessions: sound no longer waits for slow video, lighter video, smallest buffers",
+      "The app reconnects by itself if the sound lags more than 1 second",
+      "Connection details (tap the call status): route, delay, lost packets, Reconnect button"
     ],
     "fr": [
-      "Appel en plein écran : épinglez qui vous voulez, les autres en bas ou sur le côté, vue grille",
-      "L’enseignant peut afficher une personne en grand pour tous",
-      "Réactions (ما شاء الله، آمين…), caméra avant/arrière, mode récitation sans filtre",
-      "Halo de la vraie voix, qualité de connexion, écran toujours allumé, son plus clair"
+      "Moins de retard en séance : le son n’attend plus la vidéo, vidéo plus légère, tampons minimaux",
+      "L’app se reconnecte seule si le son a plus d’1 seconde de retard",
+      "Détails de la connexion (touchez l’état de l’appel) : trajet, retard, paquets perdus, bouton Reconnecter"
     ],
     "ar": [
-      "عرض المكالمة بملء الشاشة: ثبّت أي شخص بحجم كبير والبقية في الأسفل أو الجانب، وعرض الشبكة",
-      "يمكن للمعلّم عرض شخص بحجم كبير للجميع",
-      "تفاعلات (ما شاء الله، آمين…)، تبديل الكاميرا، وضع التلاوة بدون مرشّح ضوضاء",
-      "توهّج حسب الصوت الحقيقي، مؤشّر جودة الاتصال، الشاشة تبقى مضاءة، صوت أوضح"
+      "تأخير أقل في الجلسات المباشرة: الصوت لا ينتظر الفيديو البطيء، فيديو أخف، وأقل تخزين مؤقت",
+      "يعيد التطبيق الاتصال تلقائيًا إذا تأخّر الصوت أكثر من ثانية",
+      "تفاصيل الاتصال (اضغط على حالة المكالمة): المسار، التأخير، الحزم المفقودة، زر إعادة الاتصال"
     ]
   }
 }
