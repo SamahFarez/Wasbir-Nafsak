@@ -58,10 +58,12 @@ const jDir = 'android/app/src/main/java/' + pkg.replace(/\./g, '/');
 fs.mkdirSync(jDir, { recursive: true });
 fs.writeFileSync(jDir + '/SpeakerPlugin.java', `package ${pkg};
 
+import android.app.Activity;
 import android.content.Context;
 import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
 import android.os.Build;
+import android.view.WindowManager;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
@@ -74,8 +76,20 @@ public class SpeakerPlugin extends Plugin {
         return (AudioManager) getContext().getSystemService(Context.AUDIO_SERVICE);
     }
 
+    private void keepAwake(final boolean on) {
+        try {
+            final Activity a = getActivity();
+            if (a == null) return;
+            a.runOnUiThread(() -> {
+                if (on) a.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                else a.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            });
+        } catch (Exception e) { }
+    }
+
     @PluginMethod
     public void on(PluginCall call) {
+        keepAwake(true);
         try {
             AudioManager am = am();
             am.setMode(AudioManager.MODE_IN_COMMUNICATION);
@@ -97,6 +111,7 @@ public class SpeakerPlugin extends Plugin {
 
     @PluginMethod
     public void off(PluginCall call) {
+        keepAwake(false);
         try {
             AudioManager am = am();
             if (Build.VERSION.SDK_INT >= 31) am.clearCommunicationDevice(); else am.setSpeakerphoneOn(false);

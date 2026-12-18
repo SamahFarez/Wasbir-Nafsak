@@ -6,7 +6,7 @@
   "icon": "athar-icon.png",
   "c1": "#13724f",
   "c2": "#1fc186",
-  "version": "1.2",
+  "version": "1.3",
   "tagline": {
     "en": "Online Quran halaqat with certified teachers",
     "fr": "Des halaqat de Coran en ligne avec des enseignants certifiés",
@@ -19,22 +19,22 @@
   },
   "changes": {
     "en": [
-      "Live sessions reconnect on their own and work even when phone clocks differ",
-      "Call status shown in the room (connecting, connected, can’t connect)",
-      "Admin can add a relay server (TURN) so calls work on mobile data",
-      "Call sound plays through the loudspeaker"
+      "Full screen call view: pin anyone big, others at the bottom or side, grid view",
+      "Teacher can show one person big for everyone",
+      "Reactions (ما شاء الله، آمين…), flip camera, recitation mode without noise filter",
+      "Talking glow from the real voice, connection bars, screen stays on, clearer sound"
     ],
     "fr": [
-      "Les séances en direct se reconnectent seules, même si l’heure des téléphones diffère",
-      "État de l’appel affiché dans la salle",
-      "L’admin peut ajouter un serveur relais (TURN) pour les données mobiles",
-      "Le son de l’appel passe par le haut-parleur"
+      "Appel en plein écran : épinglez qui vous voulez, les autres en bas ou sur le côté, vue grille",
+      "L’enseignant peut afficher une personne en grand pour tous",
+      "Réactions (ما شاء الله، آمين…), caméra avant/arrière, mode récitation sans filtre",
+      "Halo de la vraie voix, qualité de connexion, écran toujours allumé, son plus clair"
     ],
     "ar": [
-      "الجلسات المباشرة تعيد الاتصال تلقائيًا وتعمل حتى لو اختلفت ساعة الهواتف",
-      "عرض حالة المكالمة داخل الغرفة",
-      "يمكن للإدارة إضافة خادم ترحيل (TURN) لتعمل المكالمات على بيانات الهاتف",
-      "صوت المكالمة عبر مكبّر الصوت"
+      "عرض المكالمة بملء الشاشة: ثبّت أي شخص بحجم كبير والبقية في الأسفل أو الجانب، وعرض الشبكة",
+      "يمكن للمعلّم عرض شخص بحجم كبير للجميع",
+      "تفاعلات (ما شاء الله، آمين…)، تبديل الكاميرا، وضع التلاوة بدون مرشّح ضوضاء",
+      "توهّج حسب الصوت الحقيقي، مؤشّر جودة الاتصال، الشاشة تبقى مضاءة، صوت أوضح"
     ]
   }
 }
