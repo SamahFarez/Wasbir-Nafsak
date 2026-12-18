@@ -51,4 +51,75 @@ const vPath = 'android/variables.gradle';
 let v = fs.readFileSync(vPath, 'utf8');
 if (!v.includes('rgcfaIncludeGoogle')) v = v.replace(/ext\s*\{/, 'ext {\n    rgcfaIncludeGoogle = true');
 fs.writeFileSync(vPath, v);
+
+// 5) loudspeaker during live sessions (small native plugin "Speaker")
+const pkg = appId;
+const jDir = 'android/app/src/main/java/' + pkg.replace(/\./g, '/');
+fs.mkdirSync(jDir, { recursive: true });
+fs.writeFileSync(jDir + '/SpeakerPlugin.java', `package ${pkg};
+
+import android.content.Context;
+import android.media.AudioDeviceInfo;
+import android.media.AudioManager;
+import android.os.Build;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginCall;
+import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.CapacitorPlugin;
+import java.util.List;
+
+@CapacitorPlugin(name = "Speaker")
+public class SpeakerPlugin extends Plugin {
+    private AudioManager am() {
+        return (AudioManager) getContext().getSystemService(Context.AUDIO_SERVICE);
+    }
+
+    @PluginMethod
+    public void on(PluginCall call) {
+        try {
+            AudioManager am = am();
+            am.setMode(AudioManager.MODE_IN_COMMUNICATION);
+            if (Build.VERSION.SDK_INT >= 31) {
+                List<AudioDeviceInfo> ds = am.getAvailableCommunicationDevices();
+                AudioDeviceInfo pick = null;
+                for (AudioDeviceInfo d : ds) {
+                    int t = d.getType();
+                    if (t == AudioDeviceInfo.TYPE_WIRED_HEADSET || t == AudioDeviceInfo.TYPE_WIRED_HEADPHONES || t == AudioDeviceInfo.TYPE_BLUETOOTH_SCO || t == AudioDeviceInfo.TYPE_USB_HEADSET || t == AudioDeviceInfo.TYPE_BLE_HEADSET) { pick = d; break; }
+                }
+                if (pick == null) for (AudioDeviceInfo d : ds) if (d.getType() == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER) { pick = d; break; }
+                if (pick != null) am.setCommunicationDevice(pick);
+            } else if (!am.isWiredHeadsetOn() && !am.isBluetoothScoOn()) {
+                am.setSpeakerphoneOn(true);
+            }
+        } catch (Exception e) { }
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void off(PluginCall call) {
+        try {
+            AudioManager am = am();
+            if (Build.VERSION.SDK_INT >= 31) am.clearCommunicationDevice(); else am.setSpeakerphoneOn(false);
+            am.setMode(AudioManager.MODE_NORMAL);
+        } catch (Exception e) { }
+        call.resolve();
+    }
+}
+`);
+const maPath = jDir + '/MainActivity.java';
+if (!fs.existsSync(maPath) || !fs.readFileSync(maPath, 'utf8').includes('SpeakerPlugin')) {
+  fs.writeFileSync(maPath, `package ${pkg};
+
+import android.os.Bundle;
+import com.getcapacitor.BridgeActivity;
+
+public class MainActivity extends BridgeActivity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        registerPlugin(SpeakerPlugin.class);
+        super.onCreate(savedInstanceState);
+    }
+}
+`);
+}
 console.log('Android setup done: versionCode', run, '· versionName', athar.version + '.' + run);

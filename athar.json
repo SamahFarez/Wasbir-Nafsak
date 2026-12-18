@@ -6,7 +6,7 @@
   "icon": "athar-icon.png",
   "c1": "#13724f",
   "c2": "#1fc186",
-  "version": "1.1",
+  "version": "1.2",
   "tagline": {
     "en": "Online Quran halaqat with certified teachers",
     "fr": "Des halaqat de Coran en ligne avec des enseignants certifiés",
@@ -19,25 +19,22 @@
   },
   "changes": {
     "en": [
-      "Live audio and video in the halaqa",
-      "Teacher’s shared files open for students",
-      "Closing screen with the kaffarat al-majlis dua when the teacher ends",
-      "Quick praise notes for the teacher (ma shaa Allah, barak Allahu fik…)",
-      "Weekly free-time planner, admin is also a teacher"
+      "Live sessions reconnect on their own and work even when phone clocks differ",
+      "Call status shown in the room (connecting, connected, can’t connect)",
+      "Admin can add a relay server (TURN) so calls work on mobile data",
+      "Call sound plays through the loudspeaker"
     ],
     "fr": [
-      "Audio et vidéo en direct dans la halaqa",
-      "Les fichiers partagés par l’enseignant s’ouvrent pour les élèves",
-      "Écran de clôture avec le du‘a kaffarat al-majlis quand l’enseignant termine",
-      "Notes d’encouragement rapides pour l’enseignant (ma shaa Allah, barak Allahu fik…)",
-      "Planning hebdomadaire du temps libre, l’admin est aussi enseignant"
+      "Les séances en direct se reconnectent seules, même si l’heure des téléphones diffère",
+      "État de l’appel affiché dans la salle",
+      "L’admin peut ajouter un serveur relais (TURN) pour les données mobiles",
+      "Le son de l’appel passe par le haut-parleur"
     ],
     "ar": [
-      "صوت وصورة مباشران في الحلقة",
-      "الملفات التي يشاركها المعلّم تُفتح للطلاب",
-      "شاشة ختام مع دعاء كفارة المجلس عند إنهاء المعلّم للحلقة",
-      "عبارات تشجيع سريعة للمعلّم (ما شاء الله، بارك الله فيك…)",
-      "مخطط أسبوعي لأوقات الفراغ، والمشرف معلّم أيضًا"
+      "الجلسات المباشرة تعيد الاتصال تلقائيًا وتعمل حتى لو اختلفت ساعة الهواتف",
+      "عرض حالة المكالمة داخل الغرفة",
+      "يمكن للإدارة إضافة خادم ترحيل (TURN) لتعمل المكالمات على بيانات الهاتف",
+      "صوت المكالمة عبر مكبّر الصوت"
     ]
   }
 }
