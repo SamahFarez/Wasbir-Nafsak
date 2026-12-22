@@ -6,7 +6,7 @@
   "icon": "athar-icon.png",
   "c1": "#13724f",
   "c2": "#1fc186",
-  "version": "1.5",
+  "version": "1.6",
   "tagline": {
     "en": "Online Quran halaqat with certified teachers",
     "fr": "Des halaqat de Coran en ligne avec des enseignants certifiés",
@@ -19,19 +19,16 @@
   },
   "changes": {
     "en": [
-      "Less delay in live sessions: sound no longer waits for slow video, lighter video, smallest buffers",
-      "The app reconnects by itself if the sound lags more than 1 second",
-      "Connection details (tap the call status): route, delay, lost packets, Reconnect button"
+      "Whiteboard: clear \"Close board\" button for the teacher, on the board and in full screen",
+      "Students switch to the board automatically each time the teacher opens it, with a notice"
     ],
     "fr": [
-      "Moins de retard en séance : le son n’attend plus la vidéo, vidéo plus légère, tampons minimaux",
-      "L’app se reconnecte seule si le son a plus d’1 seconde de retard",
-      "Détails de la connexion (touchez l’état de l’appel) : trajet, retard, paquets perdus, bouton Reconnecter"
+      "Tableau : bouton « Fermer le tableau » bien visible pour l’enseignant, aussi en plein écran",
+      "Les élèves passent automatiquement au tableau à chaque ouverture, avec un avis"
     ],
     "ar": [
-      "تأخير أقل في الجلسات المباشرة: الصوت لا ينتظر الفيديو البطيء، فيديو أخف، وأقل تخزين مؤقت",
-      "يعيد التطبيق الاتصال تلقائيًا إذا تأخّر الصوت أكثر من ثانية",
-      "تفاصيل الاتصال (اضغط على حالة المكالمة): المسار، التأخير، الحزم المفقودة، زر إعادة الاتصال"
+      "السبورة: زر «إغلاق السبورة» واضح للمعلّم على السبورة وفي ملء الشاشة",
+      "ينتقل الطلاب إلى السبورة تلقائيًا كلما فتحها المعلّم مع تنبيه"
     ]
   }
 }
